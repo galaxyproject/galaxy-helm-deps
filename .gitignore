@@ -98,5 +98,7 @@ galaxy/charts/
 .idea
 .vscode
 
+.DS_Store
+
 Chart.lock
 galaxy-deps/charts/

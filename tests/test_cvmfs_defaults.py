@@ -1,4 +1,4 @@
-"""Verify the dependency chart inherits IDC client settings without overrides."""
+"""Verify the dependency chart inherits repository client settings without overrides."""
 
 import os
 import subprocess
@@ -22,7 +22,8 @@ class CvmfsDefaultsTest(unittest.TestCase):
         documents = [d for d in yaml.safe_load_all(output) if d]
         config = next(d for d in documents if d["kind"] == "ConfigMap"
                       and d["metadata"]["name"] == "cvmfs-csi-config-d")
-        for repository in ("data.galaxyproject.org", "idc.galaxyproject.org"):
+        for repository in ("data.galaxyproject.org", "idc.galaxyproject.org",
+                           "cloud.galaxyproject.org"):
             with self.subTest(repository=repository):
                 conf = config["data"][f"{repository}.conf"]
                 self.assertIn(f"/etc/cvmfs/config.d/{repository}.pub", conf)
